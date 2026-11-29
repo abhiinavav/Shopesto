@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { Link } from "react-router-dom";
 
 const Cart = () => {
     const [cart, setCart] = useState(null);
@@ -95,8 +96,8 @@ const Cart = () => {
         0
     );
 
-    const shipping = 0;
-    const total = cart?.totalPrice ?? subtotal;
+    const shipping = Math.round(subtotal * 0.02);
+const total = subtotal + shipping;
 
     // Loading
     if (loading) {
@@ -272,10 +273,10 @@ const Cart = () => {
                             </div>
 
                             <div className="flex justify-between text-gray-600">
-                                <span>Shipping</span>
-                                <span className="text-green-600 font-semibold">
-                                    Free
-                                </span>
+                        <span>Shipping (2%)</span>
+                        <span className="font-semibold text-gray-900">
+                            ₹{shipping.toLocaleString("en-IN")}
+                        </span>
                             </div>
 
                             <div className="flex justify-between text-gray-600">
@@ -299,11 +300,12 @@ const Cart = () => {
 
                         </div>
 
-                        <button
-                            className="w-full mt-8 bg-black text-white py-4 rounded-xl font-semibold hover:bg-gray-800 transition"
-                        >
-                            Proceed to Checkout →
-                        </button>
+                            <Link
+                                to="/cart/checkout"
+                                className="w-full mt-8 bg-black text-white py-4 rounded-xl font-semibold hover:bg-gray-800 transition text-center block"
+                            >
+                                Proceed to Checkout →
+                            </Link>
 
                         <p className="text-center text-xs text-gray-400 mt-5">
                             🔒 Secure and safe checkout

@@ -30,3 +30,82 @@ export const getallprod = async(req,res)=>{
     }
 }
 
+
+// UPDATE PRODUCT
+export const updateproduct = async (req, res) => {
+    try {
+        if (req.accountType !== "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Only admins can update products"
+            });
+        }
+
+        const { id } = req.params;
+
+        const updatedProduct = await Product.findByIdAndUpdate(
+            id,
+            { $set: req.body },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!updatedProduct) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Product updated successfully",
+            product: updatedProduct
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Product update failed",
+            error: error.message
+        });
+    }
+};
+
+
+// DELETE PRODUCT
+export const deleteproduct = async (req, res) => {
+    try {
+        if (req.accountType !== "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Only admins can delete products"
+            });
+        }
+
+        const { id } = req.params;
+
+        const deletedProduct = await Product.findByIdAndDelete(id);
+
+        if (!deletedProduct) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Product deleted successfully"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Product deletion failed",
+            error: error.message
+        });
+    }
+};

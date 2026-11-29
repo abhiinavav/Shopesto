@@ -1,12 +1,10 @@
 
 import { randomBytes } from "crypto";
-import mongoose from "mongoose";
-
 import Order from "../models/ordermodel.js";
 import Cart from "../models/cartmodel.js";
 import Product from "../models/productmodel.js";
 
-export const placeCodOrder = async (req, res) => {
+const createOrder = async (req, res, paymentMethod) => {
     const deductedProducts = [];
 
     try {
@@ -18,13 +16,21 @@ export const placeCodOrder = async (req, res) => {
             });
         }
 
+        // 2. Check demo payment result
+        if (
+            paymentMethod !== "COD" &&
+            req.body.simulateResult !== "success"
+        ) {
+            return res.status(402).json({
+                success: false,
+                paymentFailed: true,
+                message: "Demo payment failed. No order was created.",
+            });
+        }
+
+        // 3. Get customer's cart
         const userId = req.user._id;
-
-        // 2. Get customer's cart
         const cart = await Cart.findOne({ user: userId });
-
-        console.log("Cart found:", cart);
-console.log("Cart items:", cart?.items);
 
         if (!cart || cart.items.length === 0) {
             return res.status(400).json({
@@ -33,10 +39,11 @@ console.log("Cart items:", cart?.items);
             });
         }
 
-        // 3. Get shipping address
-        const shippingAddress = req.body.shippingAddress || req.user.address;
+        // 4. Validate shipping address
+        const shippingAddress =
+            req.body.shippingAddress || req.user.address;
 
-        const requiredAddressFields = [
+        const requiredFields = [
             "fullname",
             "phone",
             "street",
@@ -45,7 +52,7 @@ console.log("Cart items:", cart?.items);
             "pincode",
         ];
 
-        const missingAddress = requiredAddressFields.some(
+        const missingAddress = requiredFields.some(
             (field) => !shippingAddress?.[field]?.toString().trim()
         );
 
@@ -56,7 +63,7 @@ console.log("Cart items:", cart?.items);
             });
         }
 
-        // 4. Combine duplicate products in the cart
+        // 5. Combine duplicate products
         const quantityMap = new Map();
 
         for (const item of cart.items) {
@@ -68,7 +75,7 @@ console.log("Cart items:", cart?.items);
             );
         }
 
-        // 5. Fetch products from database
+        // 6. Fetch products from database
         const productIds = [...quantityMap.keys()];
 
         const products = await Product.find({
@@ -85,7 +92,7 @@ console.log("Cart items:", cart?.items);
         const orderItems = [];
         let subtotal = 0;
 
-        // 6. Validate products and calculate prices
+        // 7. Validate stock and calculate prices
         for (const [productId, quantity] of quantityMap) {
             const product = productMap.get(productId);
 
@@ -103,7 +110,6 @@ console.log("Cart items:", cart?.items);
                 });
             }
 
-            // Use discount price when it is valid
             const unitPrice =
                 product.discountprice > 0 &&
                 product.discountprice < product.price
@@ -124,14 +130,12 @@ console.log("Cart items:", cart?.items);
             });
         }
 
-        // 7. Calculate final amount
-        const shippingCharge = 0;
+        // 8. Calculate shipping and total
+        const shippingCharge = Math.round(subtotal * 0.02);
         const tax = 0;
         const totalAmount = subtotal + shippingCharge + tax;
 
-        // 8. Reduce stock safely
-        // The stock condition protects against another checkout
-        // using the same stock at the same time.
+        // 9. Deduct stock
         for (const item of orderItems) {
             const result = await Product.updateOne(
                 {
@@ -146,7 +150,7 @@ console.log("Cart items:", cart?.items);
 
             if (result.modifiedCount !== 1) {
                 const error = new Error(
-                    `${item.productName} is no longer available in the requested quantity.`
+                    `${item.productName} is no longer available.`
                 );
 
                 error.statusCode = 409;
@@ -159,7 +163,9 @@ console.log("Cart items:", cart?.items);
             });
         }
 
-        // 9. Create order
+        // 10. Create order
+        const isOnlinePayment = paymentMethod !== "COD";
+
         const order = await Order.create({
             orderNumber: `ORD-${Date.now()}-${randomBytes(3)
                 .toString("hex")
@@ -167,6 +173,7 @@ console.log("Cart items:", cart?.items);
 
             user: userId,
             items: orderItems,
+
             shippingAddress: {
                 fullname: shippingAddress.fullname,
                 phone: shippingAddress.phone,
@@ -182,12 +189,26 @@ console.log("Cart items:", cart?.items);
             tax,
             totalAmount,
 
-            paymentMethod: "COD",
-            paymentStatus: "Pending",
-            orderStatus: "Pending",
+            paymentMethod,
+
+            paymentStatus: isOnlinePayment
+                ? "Paid"
+                : "Pending",
+
+            orderStatus: isOnlinePayment
+                ? "Confirmed"
+                : "Pending",
+
+            paymentGateway: isOnlinePayment
+                ? "Shopestoo Demo Payment"
+                : null,
+
+            paymentReference: isOnlinePayment
+                ? `MOCK-${Date.now()}-${randomBytes(3).toString("hex").toUpperCase()}`
+                : null,
         });
 
-        // 10. Clear cart after order creation
+        // 11. Clear cart only after successful order creation
         try {
             await Cart.updateOne(
                 { _id: cart._id },
@@ -199,21 +220,21 @@ console.log("Cart items:", cart?.items);
                 }
             );
         } catch (cartError) {
-            // The order is already created.
-            // Do not report checkout failure just because cart clearing failed.
             console.error("Cart clearing failed:", cartError);
         }
 
         return res.status(201).json({
             success: true,
-            message: "Order placed successfully!",
+            message: isOnlinePayment
+                ? "Demo payment successful and order confirmed!"
+                : "Order placed successfully!",
             order,
         });
 
     } catch (error) {
-        console.error("COD checkout error:", error);
+        console.error("Checkout error:", error);
 
-        // Restore stock if checkout failed after stock deduction
+        // Restore stock if order creation fails
         for (const item of deductedProducts) {
             try {
                 await Product.updateOne(
@@ -230,6 +251,56 @@ console.log("Cart items:", cart?.items);
         return res.status(error.statusCode || 500).json({
             success: false,
             message: error.message || "Unable to place your order.",
+        });
+    }
+};
+
+// COD checkout
+export const placeCodOrder = (req, res) => {
+    return createOrder(req, res, "COD");
+};
+
+// Dummy UPI / Card checkout
+export const placeMockPaymentOrder = (req, res) => {
+    const { paymentMethod } = req.body;
+
+    if (!["CARD", "UPI"].includes(paymentMethod)) {
+        return res.status(400).json({
+            success: false,
+            message: "Choose CARD or UPI payment.",
+        });
+    }
+
+    return createOrder(req, res, paymentMethod);
+};
+
+
+// Get logged-in user's orders
+export const getMyOrders = async (req, res) => {
+    try {
+        if (req.accountType !== "user") {
+            return res.status(403).json({
+                success: false,
+                message: "Only customers can view their orders.",
+            });
+        }
+
+        const orders = await Order.find({
+            user: req.user._id,
+        }).sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: orders.length,
+            orders,
+        });
+
+    } catch (error) {
+        console.error("Get orders error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch your orders.",
         });
     }
 };

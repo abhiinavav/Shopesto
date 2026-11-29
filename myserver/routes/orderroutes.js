@@ -1,11 +1,21 @@
-import express from "express"
-import { placeCodOrder } from "../controller/ordercontroller.js"
-import middleware from "../middlewaree/usermiddleware.js"
+import express from "express";
 
+import {
+  getMyOrders,
+  placeCodOrder,
+  placeMockPaymentOrder,
+} from "../controller/ordercontroller.js";
 
+import middleware from "../middlewaree/usermiddleware.js";
 
-const orderrouter = express.Router()
+const orderrouter = express.Router();
 
-orderrouter.post("/placeorder",middleware, placeCodOrder)
+// Cash on Delivery
+orderrouter.post("/placeorder", middleware, placeCodOrder);
 
-export default orderrouter
+// Dummy UPI / Card payment
+orderrouter.post("/mock-payment", middleware, placeMockPaymentOrder);
+
+orderrouter.get("/user-orders", middleware, getMyOrders);
+
+export default orderrouter;

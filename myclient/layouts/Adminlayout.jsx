@@ -10,7 +10,7 @@ import { useAuth } from "../src/context/useAuth.js";
 const general = [
     { label: "Dashboard", icon: LayoutDashboard, to: "/admin", end: true },
     { label: "Product", icon: Package, to: "/admin/products" },
-    { label: "Inventory", icon: Boxes },
+    { label: "Inventory", icon: Boxes, to: "/admin/inventory" },
     { label: "Customers", icon: Users },
     { label: "Review", icon: Star },
     { label: "Payment", icon: CreditCard },

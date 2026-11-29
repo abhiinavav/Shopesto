@@ -15,6 +15,7 @@ import ProtectedRoute from "./components/ProtectedRoutes";
 import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import AdminLayout from "../layouts/Adminlayout";
 import Checkout from "./pages/Checkout";
+import AdminInventory from "./pages/admin/Admininventory";
 
 const App = () => {
   return (
@@ -65,6 +66,7 @@ const App = () => {
           <Route index element={<Admin />} />
 
           <Route path="/admin/products" element={<AdminProduct />} />
+          <Route path="/admin/inventory" element={<AdminInventory/>}/>
         </Route>
 
         <Route

@@ -137,6 +137,7 @@ export const AuthProvider = ({ children }) => {
     const value = {
         user,
         loading,
+        setUser,
         isAuthenticated: Boolean(user),
         login,
         register,

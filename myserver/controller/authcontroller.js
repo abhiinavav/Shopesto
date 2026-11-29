@@ -157,3 +157,70 @@ export const getuser = async(req,res)=>{
         res.status(500).json({ message: error.message, success: false });
     }
 }
+
+
+
+export const updateUserAddress = async (req, res) => {
+    try {
+
+        if (req.accountType !== "user") {
+            return res.status(403).json({
+                success: false,
+                message: "Only customers can update their address."
+            });
+        }
+
+        const {
+            fullname,
+            phone,
+            street,
+            city,
+            state,
+            pincode,
+            country
+        } = req.body;
+
+        // Validate required fields
+        if (
+            !fullname?.trim() ||
+            !phone?.trim() ||
+            !street?.trim() ||
+            !city?.trim() ||
+            !state?.trim() ||
+            !pincode?.trim()
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please fill all required address fields."
+            });
+        }
+
+        // Update address
+        req.user.address = {
+            fullname: fullname.trim(),
+            phone: phone.trim(),
+            street: street.trim(),
+            city: city.trim(),
+            state: state.trim(),
+            pincode: pincode.trim(),
+            country: country?.trim() || "India"
+        };
+
+        // Save to MongoDB
+        await req.user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Shipping address updated successfully!",
+            user: req.user
+        });
+
+    } catch (error) {
+        console.error("Update address error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};

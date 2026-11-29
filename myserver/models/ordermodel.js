@@ -32,38 +32,15 @@ const orderItemSchema = new mongoose.Schema({
     },
 }, { _id: false });
 
-
 const addressSchema = new mongoose.Schema({
-    fullname: {
-        type: String,
-        required: true,
-    },
-    phone: {
-        type: String,
-        required: true,
-    },
-    street: {
-        type: String,
-        required: true,
-    },
-    city: {
-        type: String,
-        required: true,
-    },
-    state: {
-        type: String,
-        required: true,
-    },
-    pincode: {
-        type: String,
-        required: true,
-    },
-    country: {
-        type: String,
-        default: "India",
-    },
+    fullname: { type: String, required: true },
+    phone: { type: String, required: true },
+    street: { type: String, required: true },
+    city: { type: String, required: true },
+    state: { type: String, required: true },
+    pincode: { type: String, required: true },
+    country: { type: String, default: "India" },
 }, { _id: false });
-
 
 const orderSchema = new mongoose.Schema({
 
@@ -130,35 +107,26 @@ const orderSchema = new mongoose.Schema({
             "Processing",
             "Shipped",
             "Delivered",
-            "Cancelled"
+            "Cancelled",
         ],
         default: "Pending",
     },
 
-    // Razorpay integration fields
-
+    // Demo payment information
     paymentGateway: {
         type: String,
         default: null,
     },
 
-    razorpayOrderId: {
-        type: String,
-        default: null,
-    },
-
-    razorpayPaymentId: {
+    paymentReference: {
         type: String,
         default: null,
     },
 
 }, { timestamps: true });
 
-
 orderSchema.index({ user: 1, createdAt: -1 });
-
 orderSchema.index({ orderStatus: 1, createdAt: -1 });
-
 
 const Order = mongoose.model("Order", orderSchema);
 
