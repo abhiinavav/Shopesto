@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
+import PaymentButton from "../components/Paymentbutton";
 
 const Cart = () => {
     const [cart, setCart] = useState(null);
@@ -306,6 +307,8 @@ const total = subtotal + shipping;
                             >
                                 Proceed to Checkout →
                             </Link>
+
+                            {/* <PaymentButton/> */}
 
                         <p className="text-center text-xs text-gray-400 mt-5">
                             🔒 Secure and safe checkout

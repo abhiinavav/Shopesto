@@ -10,6 +10,7 @@ import cartrouter from './routes/cartroutes.js';
 import adminrouter from './routes/adminroutes.js';
 import dashboardrouter from './routes/admindashboardroutes.js';
 import orderrouter from './routes/orderroutes.js';
+import paymentrouter from './routes/paymentroutes.js';
 // import dns from "dns"
 
 dotenv.config();
@@ -34,6 +35,10 @@ app.use(cartrouter);
 app.use(adminrouter)
 app.use(dashboardrouter);
 app.use(orderrouter)
+app.use(paymentrouter);
+
+
+
 
 
 

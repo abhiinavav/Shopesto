@@ -1,133 +1,181 @@
-
 import mongoose from "mongoose";
 
-const orderItemSchema = new mongoose.Schema({
-    product: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "product",
-        required: true,
-    },
-    productName: {
-        type: String,
-        required: true,
-    },
-    image: {
-        type: String,
-        default: "",
-    },
-    quantity: {
-        type: Number,
-        required: true,
-        min: 1,
-    },
-    unitPrice: {
-        type: Number,
-        required: true,
-        min: 0,
-    },
-    lineTotal: {
-        type: Number,
-        required: true,
-        min: 0,
-    },
-}, { _id: false });
-
-const addressSchema = new mongoose.Schema({
-    fullname: { type: String, required: true },
-    phone: { type: String, required: true },
-    street: { type: String, required: true },
-    city: { type: String, required: true },
-    state: { type: String, required: true },
-    pincode: { type: String, required: true },
-    country: { type: String, default: "India" },
-}, { _id: false });
-
 const orderSchema = new mongoose.Schema({
-
-    orderNumber: {
-        type: String,
-        required: true,
-        unique: true,
-    },
-
     user: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "users",
         required: true,
     },
 
-    items: {
-        type: [orderItemSchema],
-        required: true,
-    },
+    items: [
+        {
+            product: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "products",
+                required: true,
+            },
+
+            productName: {
+                type: String,
+                required: true,
+            },
+
+            image: {
+                type: String,
+            },
+
+            quantity: {
+                type: Number,
+                required: true,
+                min: 1,
+            },
+
+            price: {
+                type: Number,
+                required: true,
+                min: 0,
+            },
+
+            size: {
+                type: String,
+            },
+
+            color: {
+                type: String,
+            },
+        },
+    ],
 
     shippingAddress: {
-        type: addressSchema,
-        required: true,
-    },
+        fullName: {
+            type: String,
+            required: true,
+        },
 
-    subtotal: {
-        type: Number,
-        required: true,
-    },
+        phone: {
+            type: String,
+            required: true,
+        },
 
-    shippingCharge: {
-        type: Number,
-        default: 0,
-    },
+        street: {
+            type: String,
+            required: true,
+        },
 
-    tax: {
-        type: Number,
-        default: 0,
-    },
+        city: {
+            type: String,
+            required: true,
+        },
 
-    totalAmount: {
-        type: Number,
-        required: true,
+        state: {
+            type: String,
+            required: true,
+        },
+
+        pincode: {
+            type: String,
+            required: true,
+        },
+
+        country: {
+            type: String,
+            required: true,
+        },
     },
 
     paymentMethod: {
         type: String,
-        enum: ["COD", "CARD", "UPI"],
+        enum: ["COD", "ONLINE"],
         required: true,
-        default: "COD",
     },
 
     paymentStatus: {
         type: String,
-        enum: ["Pending", "Paid", "Failed", "Refunded"],
-        default: "Pending",
+        enum: ["pending", "paid", "failed", "refunded"],
+        default: "pending",
+    },
+
+    paymentId: {
+        type: String,
+        default: null,
     },
 
     orderStatus: {
         type: String,
         enum: [
-            "Pending",
-            "Confirmed",
-            "Processing",
-            "Shipped",
-            "Delivered",
-            "Cancelled",
+            "pending",
+            "confirmed",
+            "processing",
+            "shipped",
+            "out_for_delivery",
+            "delivered",
+            "cancelled",
+            "returned",
         ],
-        default: "Pending",
+        default: "pending",
     },
 
-    // Demo payment information
-    paymentGateway: {
+    itemsPrice: {
+        type: Number,
+        required: true,
+        min: 0,
+    },
+
+    shippingPrice: {
+        type: Number,
+        default: 0,
+        min: 0,
+    },
+
+    taxPrice: {
+        type: Number,
+        default: 0,
+        min: 0,
+    },
+
+    discountAmount: {
+        type: Number,
+        default: 0,
+        min: 0,
+    },
+
+    totalPrice: {
+        type: Number,
+        required: true,
+        min: 0,
+    },
+
+    trackingId: {
         type: String,
         default: null,
     },
 
-    paymentReference: {
-        type: String,
+    paidAt: {
+        type: Date,
         default: null,
     },
 
-}, { timestamps: true });
+    deliveredAt: {
+        type: Date,
+        default: null,
+    },
 
-orderSchema.index({ user: 1, createdAt: -1 });
-orderSchema.index({ orderStatus: 1, createdAt: -1 });
+    cancelledAt: {
+        type: Date,
+        default: null,
+    },
 
-const Order = mongoose.model("Order", orderSchema);
+    cancellationReason: {
+        type: String,
+        default: null,
+    },
+},
+    {
+        timestamps: true,
+    }
+);
+
+
+const Order = mongoose.model("orders", orderSchema);
 
 export default Order;

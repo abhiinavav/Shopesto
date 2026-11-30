@@ -53,6 +53,8 @@ const App = () => {
               </ProtectedRoute>
             }
           />
+
+
         </Route>
 
         <Route

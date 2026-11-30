@@ -17,6 +17,7 @@ import {
     LoaderCircle,
 } from "lucide-react";
 import { useAuth } from "../context/useAuth";
+import PaymentButton from "../components/Paymentbutton";
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -679,7 +680,7 @@ const finishDemoPayment = async (result) => {
                             </section>
 
                             {/* Payment Method */}
-                            <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+                            {/* <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
 
                                 <div className="mb-7 flex items-center gap-4">
 
@@ -701,7 +702,7 @@ const finishDemoPayment = async (result) => {
 
                                 <div className="space-y-3">
 
-                                    {/* COD */}
+                                    
                                     <label
                                         className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition ${
                                             paymentMethod === "COD"
@@ -735,7 +736,7 @@ const finishDemoPayment = async (result) => {
 
                                     </label>
 
-                                    {/* UPI */}
+                                    
                                     <label
                                         className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition ${
                                             paymentMethod === "UPI"
@@ -769,7 +770,7 @@ const finishDemoPayment = async (result) => {
 
                                     </label>
 
-                                    {/* CARD */}
+                                 
                                     <label
                                         className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition ${
                                             paymentMethod === "CARD"
@@ -810,7 +811,7 @@ const finishDemoPayment = async (result) => {
                                     UPI and card payments are simulated for this local demo. No real payment is processed.
                                 </p>
 
-                            </section>
+                            </section> */}
 
                         </div>
 
@@ -915,7 +916,7 @@ const finishDemoPayment = async (result) => {
                             </div>
 
                             {/* Place Order */}
-                            <button
+                            {/* <button
                                 type="submit"
                                 disabled={placingOrder}
                                 className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#171717] py-4 text-sm font-bold text-white transition hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-60"
@@ -930,7 +931,9 @@ const finishDemoPayment = async (result) => {
                                         ? "Place Order"
                                         : "Continue to Payment"
                                 )}
-                            </button>
+                            </button> */}
+
+                            <PaymentButton/>
 
                             <div className="mt-5 flex items-center justify-center gap-2 text-xs text-gray-400">
                                 <LockKeyhole size={14} />
