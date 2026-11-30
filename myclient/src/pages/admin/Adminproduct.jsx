@@ -348,7 +348,7 @@ const handleproductedit = async (id) => {
                     </h1>
 
                     <p className="text-gray-500 mt-2">
-                        Manage and monitor your store products
+                        Manage and monitor your store productss
                     </p>
                 </div>
 
