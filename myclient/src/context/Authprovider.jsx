@@ -87,7 +87,9 @@ export const AuthProvider = ({ children }) => {
                 throw new Error(data.message || "Login failed");
             }
 
-            setUser(data.user);
+            // Fetch the complete user data, including shipping address
+            await checkAuth();
+
             toast.success(data.message || "Logged in successfully!");
             return data;
         } catch (error) {
