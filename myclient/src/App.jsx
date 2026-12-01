@@ -17,7 +17,7 @@ import AdminLayout from "../layouts/Adminlayout";
 import Checkout from "./pages/Checkout";
 import AdminInventory from "./pages/admin/Admininventory";
 import About from "./pages/About";
-import { Contact } from "lucide-react";
+import Contact from "./pages/Contact";
 
 const App = () => {
   return (
