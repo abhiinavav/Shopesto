@@ -16,6 +16,7 @@ import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import AdminLayout from "../layouts/Adminlayout";
 import Checkout from "./pages/Checkout";
 import AdminInventory from "./pages/admin/Admininventory";
+import About from "./pages/About";
 
 const App = () => {
   return (
@@ -26,6 +27,7 @@ const App = () => {
           <Route index element={<Home />} />
 
           <Route path="/product" element={<Product />} />
+          <Route path="/about" element={<About/>}/>
 
           <Route
             path="/user"
