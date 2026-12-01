@@ -17,6 +17,7 @@ import AdminLayout from "../layouts/Adminlayout";
 import Checkout from "./pages/Checkout";
 import AdminInventory from "./pages/admin/Admininventory";
 import About from "./pages/About";
+import { Contact } from "lucide-react";
 
 const App = () => {
   return (
@@ -28,6 +29,7 @@ const App = () => {
 
           <Route path="/product" element={<Product />} />
           <Route path="/about" element={<About/>}/>
+          <Route path="/contact" element={<Contact/>}/>
 
           <Route
             path="/user"
