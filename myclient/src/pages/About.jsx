@@ -2,130 +2,125 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
+    ShoppingBag,
+    Truck,
+    ShieldCheck,
+    Headset,
+    Heart,
     ArrowRight,
     ArrowUpRight,
-    ShoppingBag,
-    ShieldCheck,
-    Truck,
-    Headphones,
-    Check,
+    CheckCircle2
 } from "lucide-react";
 
 const About = () => {
-    const principles = [
-        {
-            number: "01",
-            title: "Thoughtful Selection",
-            description:
-                "A diverse collection of products designed to meet different needs, preferences and everyday requirements."
-        },
-        {
-            number: "02",
-            title: "A Simpler Experience",
-            description:
-                "An easy-to-navigate shopping experience that makes discovering and purchasing products straightforward."
-        },
-        {
-            number: "03",
-            title: "Customer Confidence",
-            description:
-                "Clear product information and a shopping journey designed around convenience and transparency."
-        }
-    ];
 
-    const services = [
+    const benefits = [
         {
             icon: ShoppingBag,
-            title: "Curated Discovery",
-            description: "Explore products across multiple categories in one place."
+            title: "Curated Collection",
+            description: "Discover products across multiple categories in one place."
+        },
+        {
+            icon: Truck,
+            title: "Convenient Delivery",
+            description: "A simple ordering experience with convenient delivery options."
         },
         {
             icon: ShieldCheck,
             title: "Secure Shopping",
-            description: "A checkout experience designed with customer confidence in mind."
+            description: "Shop through a checkout experience designed with security in mind."
         },
         {
-            icon: Truck,
-            title: "Order Convenience",
-            description: "A straightforward process from placing an order to delivery."
-        },
-        {
-            icon: Headphones,
-            title: "Customer Assistance",
-            description: "A dedicated contact point for questions and support."
+            icon: Headset,
+            title: "Customer Support",
+            description: "We're here to help with questions about your shopping experience."
         }
     ];
 
+    const highlights = [
+        "Products across multiple categories",
+        "Simple browsing and ordering",
+        "Convenient online shopping",
+        "Customer-focused experience"
+    ];
+
     return (
-        <main className="bg-white text-[#202020]">
+        <main className="bg-white text-[#171717] overflow-hidden">
 
             {/* HERO */}
-            <section className="bg-[#f7f6f3]">
-                <div className="max-w-[1380px] mx-auto px-6 md:px-12 py-16 md:py-24">
+            <section className="bg-[#fff8f3]">
+                <div className="max-w-7xl mx-auto grid lg:grid-cols-2 min-h-[580px]">
 
-                    <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <div className="px-6 md:px-12 py-20 lg:py-28 flex flex-col justify-center">
 
-                        <div>
-                            <div className="flex items-center gap-3 mb-7">
-                                <span className="w-8 h-[2px] bg-orange-500" />
-                                <span className="uppercase text-xs tracking-[2.5px] font-semibold text-gray-500">
-                                    About Shopesto
-                                </span>
-                            </div>
-
-                            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.13] tracking-tight">
-                                A more thoughtful
-                                <br />
-                                way to <span className="text-orange-500">shop.</span>
-                            </h1>
-
-                            <p className="text-gray-600 text-base md:text-lg leading-8 mt-7 max-w-lg">
-                                Shopesto brings together products from
-                                different categories in one convenient
-                                online destination. Our focus is simple:
-                                make discovering and shopping for
-                                everyday products easier.
-                            </p>
-
-                            <div className="flex flex-wrap items-center gap-6 mt-9">
-
-                                <Link
-                                    to="/product"
-                                    className="bg-[#202020] text-white px-7 py-3.5
-                                    rounded-md inline-flex items-center gap-3
-                                    hover:bg-orange-500 transition duration-300"
-                                >
-                                    Explore Collection
-                                    <ArrowRight size={18} />
-                                </Link>
-
-                                <Link
-                                    to="/contact"
-                                    className="text-sm font-semibold border-b
-                                    border-gray-400 pb-1 hover:text-orange-500
-                                    hover:border-orange-500 transition"
-                                >
-                                    Get in touch
-                                </Link>
-
-                            </div>
+                        <div className="flex items-center gap-3 mb-7">
+                            <span className="w-9 h-[2px] bg-orange-500"/>
+                            <span className="uppercase tracking-[3px] text-xs font-bold text-gray-500">
+                                About Shopesto
+                            </span>
                         </div>
 
-                        <div className="relative">
-                            <img
-                                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200"
-                                alt="Modern retail shopping environment"
-                                className="w-full h-[350px] md:h-[480px] object-cover"
-                            />
+                        <h1 className="text-4xl sm:text-5xl lg:text-[62px]
+                        font-bold leading-[1.12] tracking-tight">
+                            More Than Just
+                            <br />
+                            An <span className="text-orange-500">Online Store.</span>
+                        </h1>
 
-                            <div className="absolute bottom-0 left-0 bg-white p-5 md:p-7 max-w-[270px]">
-                                <p className="text-xs text-orange-500 uppercase tracking-[2px] font-semibold">
-                                    The Shopesto approach
-                                </p>
-                                <p className="text-xl font-semibold mt-2">
-                                    Convenience in every detail.
-                                </p>
-                            </div>
+                        <p className="text-gray-600 leading-8 text-lg mt-7 max-w-lg">
+                            At Shopesto, we believe shopping should be
+                            simple, enjoyable and accessible. Discover
+                            products that fit your everyday needs, all
+                            in one convenient destination.
+                        </p>
+
+                        <div className="flex flex-wrap gap-4 mt-9">
+                            <Link
+                                to="/product"
+                                className="bg-orange-500 hover:bg-orange-600
+                                text-white px-7 py-4 rounded-lg font-semibold
+                                flex items-center gap-3 transition shadow-lg
+                                shadow-orange-200"
+                            >
+                                Explore Products
+                                <ArrowRight size={19}/>
+                            </Link>
+
+                            <Link
+                                to="/contact"
+                                className="border border-gray-300 hover:border-orange-500
+                                px-7 py-4 rounded-lg font-semibold transition"
+                            >
+                                Contact Us
+                            </Link>
+                        </div>
+
+                    </div>
+
+                    <div className="relative min-h-[350px] lg:min-h-full">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1400"
+                            alt="Retail shopping storefront"
+                            className="absolute inset-0 w-full h-full object-cover"
+                        />
+
+                        <div className="absolute inset-0 bg-gradient-to-t
+                        from-black/30 via-transparent to-transparent"/>
+
+                        <div className="absolute bottom-8 right-8 bg-white
+                        p-5 rounded-xl shadow-xl max-w-[230px]">
+
+                            <ShoppingBag size={29} className="text-orange-500"/>
+
+                            <p className="font-bold text-lg mt-3">
+                                Welcome to Shopesto
+                            </p>
+
+                            <p className="text-gray-500 text-sm mt-1">
+                                Your everyday shopping destination.
+                            </p>
+
                         </div>
 
                     </div>
@@ -133,181 +128,175 @@ const About = () => {
             </section>
 
 
-            {/* BRAND INTRODUCTION */}
-            <section className="max-w-[1380px] mx-auto px-6 md:px-12 py-20 md:py-28">
+            {/* STORY */}
+            <section className="max-w-7xl mx-auto px-6 md:px-12 py-24">
 
-                <div className="grid md:grid-cols-12 gap-10 md:gap-16">
+                <div className="grid lg:grid-cols-2 gap-16 items-center">
 
-                    <div className="md:col-span-4">
-                        <p className="text-xs uppercase tracking-[2px] font-semibold text-orange-500">
+                    <div className="relative">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200"
+                            alt="Retail fashion and product collection"
+                            className="w-full h-[350px] md:h-[470px] object-cover rounded-2xl"
+                        />
+
+                        <div className="absolute -bottom-5 -right-5
+                        bg-orange-500 text-white p-6 rounded-xl
+                        shadow-lg hidden md:block">
+                            <ShoppingBag size={35}/>
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <p className="text-orange-500 font-bold text-xs
+                        tracking-[3px] uppercase">
                             Our Story
                         </p>
 
-                        <h2 className="text-3xl md:text-4xl font-semibold leading-tight mt-5">
-                            Built around the way people shop today.
+                        <h2 className="text-3xl md:text-5xl font-bold
+                        leading-tight mt-5">
+                            Built for
+                            <br/>
+                            Better <span className="text-orange-500">Shopping.</span>
                         </h2>
-                    </div>
 
-                    <div className="md:col-span-8">
-
-                        <p className="text-xl md:text-2xl text-gray-700 leading-relaxed">
-                            We believe online shopping should be
-                            convenient, accessible and enjoyable.
+                        <p className="text-gray-500 leading-8 mt-7">
+                            Shopesto started with a simple idea —
+                            to make online shopping easier, more
+                            convenient and more rewarding.
                         </p>
 
-                        <div className="grid sm:grid-cols-2 gap-8 mt-9">
+                        <p className="text-gray-500 leading-8 mt-4">
+                            We bring together products from different
+                            categories, helping customers discover
+                            everyday essentials and explore something new.
+                        </p>
 
-                            <p className="text-gray-500 leading-8">
-                                Shopesto was developed around the idea
-                                of bringing different products together
-                                through one accessible platform.
-                                Instead of navigating multiple places,
-                                customers can explore a variety of
-                                products in one destination.
-                            </p>
+                        <p className="text-gray-500 leading-8 mt-4">
+                            Our goal is to create a shopping destination
+                            where product discovery, ordering and
+                            customer experience come together seamlessly.
+                        </p>
 
-                            <p className="text-gray-500 leading-8">
-                                From browsing the collection to placing
-                                an order, we aim to provide an experience
-                                that feels straightforward and convenient.
-                                We're continuously working to improve
-                                the way customers interact with our store.
-                            </p>
+                        <Link
+                            to="/product"
+                            className="inline-flex items-center gap-2 mt-8
+                            font-semibold text-orange-600 hover:gap-4 transition-all"
+                        >
+                            Discover our collection
+                            <ArrowUpRight size={19}/>
+                        </Link>
 
-                        </div>
                     </div>
 
                 </div>
             </section>
 
 
-            {/* LARGE IMAGE STORY */}
+            {/* BENEFITS STRIP */}
             <section className="px-6 md:px-12">
-                <div className="max-w-[1380px] mx-auto">
+                <div className="max-w-7xl mx-auto bg-[#fff5ed]
+                rounded-2xl grid grid-cols-2 lg:grid-cols-4
+                divide-x divide-orange-200">
 
-                    <div className="relative overflow-hidden">
-                        <img
-                            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1600"
-                            alt="Online retail and shopping"
-                            className="w-full h-[300px] md:h-[510px] object-cover"
-                        />
+                    {[
+                        {icon: Truck, title: "Reliable Delivery"},
+                        {icon: ShieldCheck, title: "Secure Shopping"},
+                        {icon: Headset, title: "Customer Support"},
+                        {icon: Heart, title: "Customer First"}
+                    ].map((item, index) => {
+                        const Icon = item.icon;
 
-                        <div className="absolute inset-0 bg-black/35" />
+                        return (
+                            <div key={index} className="flex items-center
+                            gap-3 md:gap-4 p-5 md:p-7 justify-center">
 
-                        <div className="absolute bottom-8 left-7 md:bottom-14 md:left-14 max-w-2xl">
-                            <p className="text-white/80 uppercase tracking-[3px] text-xs font-semibold">
-                                Our perspective
-                            </p>
+                                <Icon className="text-orange-500 shrink-0"
+                                size={27}/>
 
-                            <h2 className="text-white text-3xl md:text-5xl font-semibold leading-tight mt-4">
-                                Better shopping begins with a better experience.
-                            </h2>
-                        </div>
-
-                    </div>
-
-                </div>
-            </section>
-
-
-            {/* PRINCIPLES */}
-            <section className="max-w-[1380px] mx-auto px-6 md:px-12 py-24 md:py-32">
-
-                <div className="grid md:grid-cols-12 gap-12">
-
-                    <div className="md:col-span-4">
-
-                        <p className="text-xs uppercase tracking-[2px] font-semibold text-orange-500">
-                            What guides us
-                        </p>
-
-                        <h2 className="text-3xl md:text-4xl font-semibold mt-5 leading-tight">
-                            The principles behind Shopesto.
-                        </h2>
-
-                        <p className="text-gray-500 leading-7 mt-5 max-w-sm">
-                            Our approach is built on making the
-                            shopping journey useful, convenient
-                            and customer-focused.
-                        </p>
-
-                    </div>
-
-                    <div className="md:col-span-8">
-
-                        {principles.map((item) => (
-                            <div
-                                key={item.number}
-                                className="grid grid-cols-[45px_1fr] md:grid-cols-[65px_1fr]
-                                gap-4 md:gap-7 py-8 border-b border-gray-200
-                                first:border-t"
-                            >
-
-                                <span className="text-sm font-semibold text-orange-500">
-                                    {item.number}
+                                <span className="font-semibold text-xs md:text-sm">
+                                    {item.title}
                                 </span>
 
-                                <div>
-                                    <h3 className="text-xl md:text-2xl font-semibold">
-                                        {item.title}
-                                    </h3>
-
-                                    <p className="text-gray-500 leading-7 mt-3 max-w-xl">
-                                        {item.description}
-                                    </p>
-                                </div>
-
                             </div>
-                        ))}
+                        );
+                    })}
 
-                    </div>
                 </div>
             </section>
 
 
-            {/* SHOPPING EXPERIENCE */}
-            <section className="bg-[#f7f6f3] py-20 md:py-28">
+            {/* WHY SHOPES​TO */}
+            <section className="max-w-7xl mx-auto px-6 md:px-12 py-24">
 
-                <div className="max-w-[1380px] mx-auto px-6 md:px-12">
+                <div className="grid lg:grid-cols-2 gap-14 items-center">
 
-                    <div className="max-w-2xl mb-14">
+                    <div>
 
-                        <p className="text-xs uppercase tracking-[2px] font-semibold text-orange-500">
-                            The Shopesto Experience
+                        <p className="text-orange-500 uppercase tracking-[3px]
+                        font-bold text-xs">
+                            Why Shopesto?
                         </p>
 
-                        <h2 className="text-3xl md:text-5xl font-semibold mt-5 leading-tight">
-                            Everything you need for a convenient shopping journey.
+                        <h2 className="text-4xl md:text-6xl font-bold
+                        leading-tight mt-5">
+                            Shopping
+                            <br/>
+                            Made <span className="text-orange-500">Simple.</span>
                         </h2>
+
+                        <p className="text-gray-500 leading-8 mt-6 max-w-md">
+                            We focus on the little things that make a
+                            big difference in your shopping experience.
+                            From product discovery to checkout, convenience
+                            is at the heart of what we do.
+                        </p>
+
+                        <div className="space-y-4 mt-8">
+                            {highlights.map((item, index) => (
+                                <div key={index} className="flex gap-3 items-center">
+                                    <CheckCircle2
+                                        size={20}
+                                        className="text-orange-500 shrink-0"
+                                    />
+                                    <span className="text-gray-700 font-medium">
+                                        {item}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
 
                     </div>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4
-                    border-t border-gray-200">
+                    <div className="grid grid-cols-2 gap-4">
 
-                        {services.map((item, index) => {
+                        {benefits.map((item, index) => {
                             const Icon = item.icon;
 
                             return (
                                 <div
                                     key={index}
-                                    className="py-9 pr-6 border-b lg:border-b-0
-                                    lg:border-r border-gray-200
-                                    lg:last:border-r-0 lg:pl-7
-                                    lg:first:pl-0"
+                                    className="border border-gray-100
+                                    rounded-2xl p-5 md:p-7
+                                    shadow-sm hover:shadow-lg
+                                    hover:border-orange-200 transition"
                                 >
 
-                                    <Icon
-                                        size={27}
-                                        strokeWidth={1.5}
-                                        className="text-orange-500"
-                                    />
+                                    <div className="bg-orange-50 text-orange-500
+                                    rounded-xl w-12 h-12 flex items-center
+                                    justify-center">
+                                        <Icon size={25}/>
+                                    </div>
 
-                                    <h3 className="font-semibold text-lg mt-7">
+                                    <h3 className="font-bold text-base md:text-lg mt-5">
                                         {item.title}
                                     </h3>
 
-                                    <p className="text-sm text-gray-500 leading-7 mt-3 max-w-[250px]">
+                                    <p className="text-gray-500 text-xs md:text-sm
+                                    leading-6 mt-3">
                                         {item.description}
                                     </p>
 
@@ -316,58 +305,127 @@ const About = () => {
                         })}
 
                     </div>
+
                 </div>
             </section>
 
 
-            {/* CLOSING SECTION */}
-            <section className="max-w-[1380px] mx-auto px-6 md:px-12 py-24 md:py-28">
+            {/* PRODUCT EXPERIENCE IMAGE SECTION */}
+            <section className="bg-[#f7f7f7] py-20 px-6 md:px-12">
 
-                <div className="flex flex-col md:flex-row justify-between
-                gap-10 md:items-end border-b border-gray-200 pb-16">
+                <div className="max-w-7xl mx-auto">
 
-                    <div className="max-w-2xl">
+                    <div className="grid md:grid-cols-2 gap-12 items-center">
 
-                        <p className="text-xs uppercase tracking-[2px]
-                        font-semibold text-orange-500">
-                            Discover Shopesto
-                        </p>
+                        <div className="order-2 md:order-1">
 
-                        <h2 className="text-4xl md:text-6xl
-                        font-semibold leading-tight mt-5 tracking-tight">
-                            Find what you need.
-                            <br />
-                            Enjoy the experience.
-                        </h2>
+                            <p className="text-orange-500 text-xs
+                            font-bold tracking-[3px] uppercase">
+                                Our Commitment
+                            </p>
 
-                        <p className="text-gray-500 leading-7 mt-6 max-w-lg">
-                            Explore our collection and discover a more
-                            convenient way to shop online.
-                        </p>
+                            <h2 className="text-3xl md:text-5xl font-bold
+                            leading-tight mt-5">
+                                Every detail
+                                <br/>
+                                <span className="text-orange-500">
+                                    matters.
+                                </span>
+                            </h2>
+
+                            <p className="text-gray-500 leading-8 mt-6">
+                                A good shopping experience is about more
+                                than finding a product. It's about having
+                                the information, convenience and support
+                                you need throughout your journey.
+                            </p>
+
+                            <p className="text-gray-500 leading-8 mt-4">
+                                That's the experience we're working to
+                                deliver through Shopesto.
+                            </p>
+
+                            <Link
+                                to="/contact"
+                                className="inline-flex items-center gap-3
+                                mt-8 bg-black text-white px-7 py-4
+                                rounded-lg font-semibold hover:bg-orange-500
+                                transition"
+                            >
+                                Talk to Us
+                                <ArrowRight size={18}/>
+                            </Link>
+
+                        </div>
+
+                        <div className="order-1 md:order-2">
+                            <img
+                                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200"
+                                alt="Carefully presented retail product"
+                                className="w-full h-[350px] md:h-[470px]
+                                object-cover rounded-2xl"
+                            />
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            {/* FINAL CTA */}
+            <section className="px-6 md:px-12 py-20">
+
+                <div className="max-w-7xl mx-auto bg-[#171717]
+                text-white rounded-2xl overflow-hidden relative">
+
+                    <div className="grid md:grid-cols-2">
+
+                        <div className="p-8 md:p-14 lg:p-16 flex
+                        flex-col justify-center">
+
+                            <p className="text-orange-500 text-xs
+                            tracking-[3px] font-bold uppercase">
+                                Your next discovery awaits
+                            </p>
+
+                            <h2 className="text-3xl md:text-5xl
+                            font-bold leading-tight mt-5">
+                                Ready to shop
+                                <span className="text-orange-500">
+                                    {" "}with Shopesto?
+                                </span>
+                            </h2>
+
+                            <p className="text-gray-400 leading-7 mt-5">
+                                Discover products you'll love and enjoy
+                                a convenient shopping experience.
+                            </p>
+
+                            <Link
+                                to="/product"
+                                className="mt-8 bg-orange-500 hover:bg-orange-600
+                                text-white px-8 py-4 rounded-lg font-semibold
+                                flex items-center gap-3 w-fit transition"
+                            >
+                                Shop Now
+                                <ArrowUpRight size={19}/>
+                            </Link>
+
+                        </div>
+
+                        <div className="min-h-[280px] md:min-h-[400px]">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200"
+                                alt="Modern fashion shopping"
+                                className="w-full h-full object-cover"
+                            />
+
+                        </div>
 
                     </div>
 
-                    <Link
-                        to="/product"
-                        className="bg-orange-500 hover:bg-orange-600
-                        text-white px-8 py-4 rounded-md
-                        flex items-center gap-4 font-semibold
-                        w-fit transition shrink-0"
-                    >
-                        Start Shopping
-                        <ArrowUpRight size={19} />
-                    </Link>
-
                 </div>
-
-                <div className="flex flex-col sm:flex-row justify-between
-                gap-4 pt-7 text-xs text-gray-400 uppercase tracking-[2px]">
-                    <span>Shopesto — Everyday Shopping, Simplified.</span>
-                    <Link to="/contact" className="hover:text-orange-500 transition">
-                        Have a question? Contact us →
-                    </Link>
-                </div>
-
             </section>
 
         </main>
